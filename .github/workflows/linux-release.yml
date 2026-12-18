@@ -10,7 +10,15 @@ permissions:
 
 jobs:
   build:
-    runs-on: ubuntu-22.04
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x86_64
+            runner: ubuntu-22.04
+          - arch: aarch64
+            runner: ubuntu-22.04-arm
 
     steps:
       - name: Checkout repository
@@ -54,6 +62,7 @@ jobs:
         run: |
           chmod +x build.sh
           ./build.sh
+          test -f "dist/LocalTunes-${{ matrix.arch }}.tar.gz"
           ls -lh dist
 
       - name: Build AppImage from dist/local-tunes
@@ -65,25 +74,53 @@ jobs:
           chmod +x AppDir/AppRun
 
           curl -fsSL -o /tmp/appimagetool \
-            https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage
+            "https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-${{ matrix.arch }}.AppImage"
           chmod +x /tmp/appimagetool
 
-          ARCH=x86_64 /tmp/appimagetool --appimage-extract-and-run \
-            AppDir dist/LocalTunes-x86_64.AppImage
+          ARCH=${{ matrix.arch }} /tmp/appimagetool --appimage-extract-and-run \
+            AppDir "dist/LocalTunes-${{ matrix.arch }}.AppImage"
+          test -f "dist/LocalTunes-${{ matrix.arch }}.AppImage"
           ls -lh dist
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-${{ matrix.arch }}
+          path: |
+            linux/dist/LocalTunes-${{ matrix.arch }}.tar.gz
+            linux/dist/LocalTunes-${{ matrix.arch }}.AppImage
+          if-no-files-found: error
+
+  release:
+    needs: build
+    runs-on: ubuntu-22.04
+
+    steps:
+      - name: Set release version
+        run: |
+          echo "APP_VERSION=${GITHUB_REF_NAME#linux-v}" >> "$GITHUB_ENV"
+
+      - name: Download build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: dist
+          pattern: linux-*
+          merge-multiple: true
 
       - name: Upload release assets
         uses: softprops/action-gh-release@v2
         with:
           files: |
-            linux/dist/LocalTunes-x86_64.tar.gz
-            linux/dist/LocalTunes-x86_64.AppImage
+            dist/LocalTunes-x86_64.tar.gz
+            dist/LocalTunes-x86_64.AppImage
+            dist/LocalTunes-aarch64.tar.gz
+            dist/LocalTunes-aarch64.AppImage
           name: Local Tunes Linux v${{ env.APP_VERSION }}
           body: |
-            Local Tunes para Linux (x86_64).
+            Local Tunes para Linux.
 
-            - `LocalTunes-x86_64.tar.gz`: paquete principal para instalar con el script oficial.
-            - `LocalTunes-x86_64.AppImage`: alternativa portable.
+            - `LocalTunes-x86_64.tar.gz` / `LocalTunes-aarch64.tar.gz`: paquetes principales para instalar con el script oficial.
+            - `LocalTunes-x86_64.AppImage` / `LocalTunes-aarch64.AppImage`: alternativa portable.
 
             Dependencias del sistema: GTK 3, WebKitGTK 4.1/4.0, PyGObject, AppIndicator/Ayatana y plugins de GStreamer.
             Si tu distribución no tiene `libfuse2`, ejecuta el AppImage con `--appimage-extract-and-run`.
