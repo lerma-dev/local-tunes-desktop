@@ -7,14 +7,49 @@ Este repositorio es el contenedor nativo multiplataforma de Local Tunes. La inte
 ---
 ## 📥 Descargas
 
-- Windows: https://github.com/lerma-dev/local-tunes-desktop/releases/latest/download/LocalTunes-setup.exe
-  - Windows puede mostrar una advertencia de SmartScreen porque el instalador aún no está firmado. Pulsa "Más información" y luego "Ejecutar de todas formas".
-  - Para actualizar, descarga e instala la versión nueva encima: se conserva tu biblioteca.
-- Linux (AppImage): release `linux-v1.0.0`
-  https://github.com/lerma-dev/local-tunes-desktop/releases/tag/linux-v1.0.0
-  - Los releases de Linux no se marcan como "latest"; descarga el AppImage desde su release correspondiente.
-  - Si tu distribución no tiene `libfuse2`, ejecuta el AppImage con `--appimage-extract-and-run`.
-  - Las dependencias del sistema y los pasos de ejecución están en [linux/README.md](linux/README.md).
+### Windows
+
+- **Instalador:** https://github.com/lerma-dev/local-tunes-desktop/releases/latest/download/LocalTunes-setup.exe
+- Windows puede mostrar una advertencia de SmartScreen porque el instalador aún no está firmado. Pulsa "Más información" y luego "Ejecutar de todas formas".
+- Para actualizar, descarga e instala la versión nueva encima: se conserva tu biblioteca.
+
+### Linux
+
+Los releases de Linux usan tags `linux-vX.Y.Z` (por ejemplo, `linux-v1.0.0`) y **no se marcan como "latest"**; descarga los assets desde su release correspondiente:
+
+- Release actual: https://github.com/lerma-dev/local-tunes-desktop/releases/tag/linux-v1.0.0
+
+#### Instalación recomendada (x86_64)
+
+Instala Local Tunes en el sistema y crea el acceso en el menú de aplicaciones:
+
+```bash
+curl -fsSL https://lerma-dev.github.io/apps/local-tunes/install.sh | bash
+```
+
+El script instala las dependencias necesarias (WebKitGTK 4.1, plugins de GStreamer, `xdg-utils` y GLib) según la distribución, descarga `LocalTunes-x86_64.tar.gz` y configura el lanzador. Actualmente solo admite la arquitectura `x86_64`.
+
+#### AppImage (portable)
+
+Disponible para `x86_64` y `aarch64` en el release:
+
+- `LocalTunes-x86_64.AppImage`
+- `LocalTunes-aarch64.AppImage`
+
+Hazlo ejecutable y ejecútalo directamente. Si tu distribución no tiene `libfuse2`, ejecútalo con:
+
+```bash
+chmod +x LocalTunes-*.AppImage
+./LocalTunes-*.AppImage --appimage-extract-and-run
+```
+
+#### Paquetes `.tar.gz`
+
+- `LocalTunes-x86_64.tar.gz`
+- `LocalTunes-aarch64.tar.gz`
+
+Se publican como alternativa manual al instalador. Las dependencias del sistema y los pasos de ejecución detallados están en [linux/README.md](linux/README.md).
+
 
 ---
 ## 🏗️ Arquitectura del Monorepo
@@ -25,9 +60,11 @@ Para garantizar un desarrollo limpio e independiente según el sistema operativo
 local-tunes-desktop/
 ├── .github/workflows/   # Flujos de CI/CD para compilación y lanzamientos automáticos
 ├── linux/               # Cliente nativo para Linux (Python 3 + pywebview + GTK/WebKitGTK)
+│   ├── AppDir/          # Plantilla para empaquetar el AppImage
 │   ├── app/             # Interfaz web empaquetada dentro de la aplicación
 │   ├── icons/           # Iconos de ventana y bandeja del sistema
-│   └── src/             # Backend: biblioteca SQLite, escaneo, servidor local y API nativa
+│   ├── src/             # Backend: biblioteca SQLite, escaneo, servidor local y API nativa
+│   └── build.sh         # Empaquetado con PyInstaller (tar.gz y base del AppImage)
 ├── windows/             # Cliente nativo para Windows (C# .NET 9 + Windows Forms + WebView2)
 │   └── web_assets/      # Interfaz web empaquetada dentro de la aplicación
 ├── LICENSE.md           # Licencia y términos de contribución
@@ -38,7 +75,7 @@ local-tunes-desktop/
 ## 💻 Estado por Plataforma
 
 - Windows: 🟢 Estable / Producción (C# · .NET 9 · Windows Forms · WebView2 · Inno Setup)
-- Linux: 🟡 v1.0.0 en empaquetado (Python 3 · pywebview · GTK/WebKitGTK · PyInstaller/AppImage)
+- Linux: 🟢 v1.0.0 (Python 3 · pywebview · GTK/WebKitGTK · PyInstaller/AppImage · x86_64 y aarch64)
 
 ---
 ## ✨ Características Principales
@@ -48,7 +85,7 @@ local-tunes-desktop/
 - Integración Nativa: Reproducción continua en segundo plano, controles de bandeja del sistema (System Tray) y barra de título personalizable.
 - Visualizador y Playlists: Interfaz reactiva con visualización en tiempo real al ritmo de la música y gestión de listas de reproducción con respaldo de datos.
 - Papelera y organización: Papelera interna con restauración y envío a la papelera del sistema, además de gestión de carpetas ocultas.
-- Funciona sin conexión: La interfaz viaja dentro de la aplicación, sin depender de internet ni de servidores. Cada versión nueva del instalador reemplaza a la anterior en Windows; en Linux se usa el AppImage del release correspondiente.
+- Funciona sin conexión: La interfaz viaja dentro de la aplicación, sin depender de internet ni de servidores. Cada versión nueva del instalador reemplaza a la anterior en Windows; en Linux se instala desde el release correspondiente mediante el script oficial o el AppImage.
 
 ---
 ## 🛠️ Desarrollo por Plataforma
@@ -107,7 +144,7 @@ Para trabajar en el código de un sistema operativo específico, dirígete a su 
 
    Con `python main.py` se usa `debug=True` (DevTools disponibles). Al ejecutarse empaquetado con PyInstaller/AppImage (`sys.frozen = True`), `debug=False` y no se habilitan DevTools.
 
-4. Empaquetado: PyInstaller + AppImage (`appimagetool`). El detalle de dependencias, rutas de datos y pendientes de empaquetado está en [linux/README.md](linux/README.md).
+4. Empaquetado: `./build.sh` genera `dist/local-tunes/` con PyInstaller y `dist/LocalTunes-<arch>.tar.gz`. El flujo `.github/workflows/linux-release.yml` compila `x86_64` y `aarch64` y arma el AppImage con `appimagetool` a partir de esa misma salida. El detalle de dependencias y rutas de datos está en [linux/README.md](linux/README.md).
 
 ---
 ## 🏷️ Tags y Versionado de Releases
@@ -115,7 +152,8 @@ Para trabajar en el código de un sistema operativo específico, dirígete a su 
 Dado que las compilaciones para cada sistema operativo evolucionan a su propio ritmo:
 
 - Los tags de producción usan prefijos según la plataforma (por ejemplo, `win-v1.0.0` o `linux-v1.0.0`).
-- El tag de Windows debe coincidir con la versión de `windows/localtunes.csproj`: el flujo de GitHub Actions falla si no coinciden.
+- El tag de Windows debe coincidir con la versión de `windows/localtunes.csproj`, y el tag de Linux con `linux/app/version.json`: el flujo de GitHub Actions falla si no coinciden.
+- Linux publica `LocalTunes-x86_64` y `LocalTunes-aarch64` en formato `.tar.gz` y `.AppImage` desde `.github/workflows/linux-release.yml`.
 - Solo el release de Windows se marca como "latest" (el enlace de descarga de arriba depende de eso). Los releases de otras plataformas no deben marcarse como latest.
 - Los releases y tags los crea únicamente el propietario del repositorio mediante los flujos automatizados de GitHub Actions.
 
