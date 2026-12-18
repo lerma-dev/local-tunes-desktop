@@ -3,9 +3,41 @@
 *.suo
 .vs/
 .vscode/
+.idea/
 Data/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# Python y entornos virtuales
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Datos locales de la app en desarrollo
+linux/data/
 
 # Salidas de compilación
 build/
+dist/
 bin/
 obj/
+
+# Empaquetado Linux (PyInstaller / AppImage)
+*.spec
+*.AppImage
+*.AppDir/
+AppDir/
+squashfs-root/
+*.zsync
+
+# Plantilla de AppDir versionada (el binario y .DirIcon se generan en CI)
+!linux/AppDir/
+linux/AppDir/usr/bin/
+linux/AppDir/.DirIcon

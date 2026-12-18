@@ -2,53 +2,56 @@
 
 Aplicación de escritorio de Local Tunes, un reproductor de música personal, rápido y privado. Toda tu colección musical vive en tu equipo: nada se sube a la nube.
 
-Este repositorio es el contenedor nativo multiplataforma de Local Tunes. La interfaz web se desarrolla en el proyecto base (https://github.com/lerma-dev/local-tunes); cada cliente de escritorio incluye su propia copia empaquetada de esa interfaz (por ejemplo, `windows/web_assets`) y le añade capacidades nativas del sistema operativo: reproducción en segundo plano, controles del sistema y barra de título personalizable.
+Este repositorio es el contenedor nativo multiplataforma de Local Tunes. La interfaz web se desarrolla en el proyecto base (https://github.com/lerma-dev/local-tunes); cada cliente de escritorio incluye su propia copia empaquetada de esa interfaz (por ejemplo, `windows/web_assets` o `linux/app`) y le añade capacidades nativas del sistema operativo: reproducción en segundo plano, controles de bandeja del sistema, papelera nativa y selector de carpetas.
 
-====================================================================
+---
 ## 📥 Descargas
-====================================================================
 
 - Windows: https://github.com/lerma-dev/local-tunes-desktop/releases/latest/download/LocalTunes-setup.exe
   - Windows puede mostrar una advertencia de SmartScreen porque el instalador aún no está firmado. Pulsa "Más información" y luego "Ejecutar de todas formas".
   - Para actualizar, descarga e instala la versión nueva encima: se conserva tu biblioteca.
-- Linux: próximamente (AppImage).
+- Linux (AppImage): release `linux-v1.0.0`
+  https://github.com/lerma-dev/local-tunes-desktop/releases/tag/linux-v1.0.0
+  - Los releases de Linux no se marcan como "latest"; descarga el AppImage desde su release correspondiente.
+  - Si tu distribución no tiene `libfuse2`, ejecuta el AppImage con `--appimage-extract-and-run`.
+  - Las dependencias del sistema y los pasos de ejecución están en [linux/README.md](linux/README.md).
 
-====================================================================
+---
 ## 🏗️ Arquitectura del Monorepo
-====================================================================
 
 Para garantizar un desarrollo limpio e independiente según el sistema operativo, este proyecto está organizado en módulos específicos:
 
 ```
 local-tunes-desktop/
 ├── .github/workflows/   # Flujos de CI/CD para compilación y lanzamientos automáticos
-├── linux/               # Cliente nativo para Linux (Python + pywebview) [En desarrollo]
+├── linux/               # Cliente nativo para Linux (Python 3 + pywebview + GTK/WebKitGTK)
+│   ├── app/             # Interfaz web empaquetada dentro de la aplicación
+│   ├── icons/           # Iconos de ventana y bandeja del sistema
+│   └── src/             # Backend: biblioteca SQLite, escaneo, servidor local y API nativa
 ├── windows/             # Cliente nativo para Windows (C# .NET 9 + Windows Forms + WebView2)
 │   └── web_assets/      # Interfaz web empaquetada dentro de la aplicación
 ├── LICENSE.md           # Licencia y términos de contribución
 ├── README.md            # Documentación general del monorepo
 ```
 
-====================================================================
+---
 ## 💻 Estado por Plataforma
-====================================================================
 
 - Windows: 🟢 Estable / Producción (C# · .NET 9 · Windows Forms · WebView2 · Inno Setup)
-- Linux: 🟡 En Desarrollo / Reservado (Python 3 · pywebview · Empaquetado AppImage)
+- Linux: 🟡 v1.0.0 en empaquetado (Python 3 · pywebview · GTK/WebKitGTK · PyInstaller/AppImage)
 
-====================================================================
+---
 ## ✨ Características Principales
-====================================================================
 
-- Biblioteca Local: Importa tus carpetas de música (.mp3, .flac, .wav, etc.), por ejemplo desde C:\Users\<Usuario>\Music o /home/<usuario>/Music. El escaneo automático nativo (detectar música nueva sin reimportar la carpeta) está en desarrollo.
+- Biblioteca Local: Importa tus carpetas de música (`.mp3`, `.flac`, `.wav`, `.ogg`, `.opus`, `.m4a`, etc.), por ejemplo desde `C:\Users\<Usuario>\Music` o `/home/<usuario>/Music`. El escaneo nativo detecta automáticamente `~/Music`, `~/Música` o `~/Musica` y también permite importar carpetas personalizadas.
 - Acceso Inmediato & Privacidad Total: Tu biblioteca vive en tu equipo; ningún dato ni archivo se sube a la nube.
 - Integración Nativa: Reproducción continua en segundo plano, controles de bandeja del sistema (System Tray) y barra de título personalizable.
 - Visualizador y Playlists: Interfaz reactiva con visualización en tiempo real al ritmo de la música y gestión de listas de reproducción con respaldo de datos.
-- Funciona sin conexión: La interfaz viaja dentro de la aplicación, sin depender de internet ni de servidores. Cada versión nueva del instalador reemplaza a la anterior.
+- Papelera y organización: Papelera interna con restauración y envío a la papelera del sistema, además de gestión de carpetas ocultas.
+- Funciona sin conexión: La interfaz viaja dentro de la aplicación, sin depender de internet ni de servidores. Cada versión nueva del instalador reemplaza a la anterior en Windows; en Linux se usa el AppImage del release correspondiente.
 
-====================================================================
+---
 ## 🛠️ Desarrollo por Plataforma
-====================================================================
 
 Para trabajar en el código de un sistema operativo específico, dirígete a su carpeta correspondiente y consulta su documentación interna.
 
@@ -85,12 +88,29 @@ Para trabajar en el código de un sistema operativo específico, dirígete a su 
 
 ### Linux (linux/)
 
-1. Requisitos: Python 3, pywebview y entorno Linux/WSL.
-2. Revisa las metas y el diseño en `linux/README.md`.
+1. Requisitos del sistema: Python 3, GTK 3, WebKitGTK 4.1/4.0, PyGObject (`python3-gi`), AppIndicator/Ayatana para la bandeja, `gio`, `xdg-utils` y plugins de GStreamer para la reproducción de audio. El comando de instalación para Ubuntu/Debian y las notas para otras distribuciones están en [linux/README.md](linux/README.md).
 
-====================================================================
+2. Navega al módulo y crea el entorno virtual usando los paquetes del sistema para `gi`:
+
+   ```
+   cd linux/
+   python3 -m venv --system-site-packages .venv
+   source .venv/bin/activate
+   pip install -r requirements.txt
+   ```
+
+3. Ejecución en desarrollo:
+
+   ```
+   python main.py
+   ```
+
+   Con `python main.py` se usa `debug=True` (DevTools disponibles). Al ejecutarse empaquetado con PyInstaller/AppImage (`sys.frozen = True`), `debug=False` y no se habilitan DevTools.
+
+4. Empaquetado: PyInstaller + AppImage (`appimagetool`). El detalle de dependencias, rutas de datos y pendientes de empaquetado está en [linux/README.md](linux/README.md).
+
+---
 ## 🏷️ Tags y Versionado de Releases
-====================================================================
 
 Dado que las compilaciones para cada sistema operativo evolucionan a su propio ritmo:
 
@@ -99,9 +119,8 @@ Dado que las compilaciones para cada sistema operativo evolucionan a su propio r
 - Solo el release de Windows se marca como "latest" (el enlace de descarga de arriba depende de eso). Los releases de otras plataformas no deben marcarse como latest.
 - Los releases y tags los crea únicamente el propietario del repositorio mediante los flujos automatizados de GitHub Actions.
 
-====================================================================
+---
 ## 🤝 Contribuir
-====================================================================
 
 Las contribuciones son bienvenidas únicamente a través de Pull Requests:
 
@@ -109,17 +128,15 @@ Las contribuciones son bienvenidas únicamente a través de Pull Requests:
 2. Realiza tus cambios dentro de la subcarpeta del sistema correspondiente (`windows/` o `linux/`).
 3. Abre un Pull Request dirigido a la rama `main` de este repositorio describiendo tus mejoras.
 
-====================================================================
+---
 ## 📄 Licencia
-====================================================================
 
 Copyright © 2026 Héctor Lerma (lerma-dev). Todos los derechos reservados.
 
-El código se comparte públicamente con fines de aprendizaje, estudio y recepción de contribuciones mediante Pull Request. Prohibida su comercialización, redistribución o republicación no autorizada de instaladores. Consulta LICENSE.md para más detalles.
+El código se comparte públicamente con fines de aprendizaje, estudio y recepción de contribuciones mediante Pull Request. Prohibida su comercialización, redistribución o republicación no autorizada de instaladores. Consulta [LICENSE.md](LICENSE.md) para más detalles.
 
-====================================================================
+---
 ## 🌐 Enlaces
-====================================================================
 
 - Proyecto Web base: https://github.com/lerma-dev/local-tunes
 - Portal Oficial: https://lerma-dev.vercel.app

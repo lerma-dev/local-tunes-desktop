@@ -1,0 +1,242 @@
+<!-- SETTINGS -->
+<section id="settings_section" style="display: none" aria-labelledby="settings-panel-title">
+  <!-- OVERLAY -->
+  <div class="settings-overlay" id="settings-overlay" aria-hidden="true"></div>
+
+  <!-- SETTINGS ASIDE -->
+  <aside class="settings-panel" id="settings-panel" aria-labelledby="settings-panel-title">
+    <!-- Header -->
+    <header class="settings-panel__header">
+      <h2 class="settings-panel__title" id="settings-panel-title">
+        <l-icon name="settings" aria-hidden="true"></l-icon>
+        Ajustes
+      </h2>
+      <button class="settings-panel__close" id="settings-close-btn" aria-label="Cerrar ajustes" title="Cerrar (Esc)">
+        <l-icon name="close" aria-hidden="true"></l-icon>
+      </button>
+    </header>
+
+    <div class="settings-panel__body">
+      <!-- Reproducción -->
+      <section class="settings-group" aria-labelledby="group-playback">
+        <h3 class="settings-group__label" id="group-playback">Reproducción</h3>
+
+        <label class="settings-row" id="setting-shuffle" for="toggle-shuffle">
+          <span class="settings-row__icon" aria-hidden="true">
+            <l-icon name="shuffle"></l-icon>
+          </span>
+          <span class="settings-row__text">
+            <span class="settings-row__label">Aleatorio</span>
+            <span class="settings-row__desc">Mezclar orden de canciones</span>
+          </span>
+          <span class="settings-toggle">
+            <input type="checkbox" id="toggle-shuffle" />
+            <span class="settings-toggle__track"></span>
+          </span>
+        </label>
+
+        <label class="settings-row" id="setting-repeat" for="toggle-repeat">
+          <span class="settings-row__icon" aria-hidden="true">
+            <l-icon name="repeat-one"></l-icon>
+          </span>
+          <span class="settings-row__text">
+            <span class="settings-row__label">Repetir</span>
+            <span class="settings-row__desc">Repetir una canción</span>
+          </span>
+          <span class="settings-toggle">
+            <input type="checkbox" id="toggle-repeat" />
+            <span class="settings-toggle__track"></span>
+          </span>
+        </label>
+
+        <button type="button" class="settings-row">
+          <span class="settings-row__icon" aria-hidden="true">
+            <l-icon name="ecualizer"></l-icon>
+          </span>
+          <span class="settings-row__text">
+            <span class="settings-row__label">Ecualizador</span>
+            <span class="settings-row__desc">Ajustar frecuencias de audio</span>
+          </span>
+        </button>
+      </section>
+
+      <hr class="settings-divider" aria-hidden="true" />
+
+      <!-- Apariencia -->
+      <section class="settings-group" aria-labelledby="group-appearance">
+        <h3 class="settings-group__label" id="group-appearance">Apariencia</h3>
+
+        <label class="settings-row" id="setting-theme" for="toggle-theme">
+          <span class="settings-row__icon" aria-hidden="true">
+            <l-icon name="mode-dark" id="theme-icon"></l-icon>
+          </span>
+          <span class="settings-row__text">
+            <span class="settings-row__label">Tema oscuro</span>
+            <span class="settings-row__desc">Cambiar entre claro y oscuro</span>
+          </span>
+          <span class="settings-toggle">
+            <input type="checkbox" id="toggle-theme" checked />
+            <span class="settings-toggle__track"></span>
+          </span>
+        </label>
+      </section>
+
+      <hr class="settings-divider" aria-hidden="true" />
+
+      <!-- Sistema -->
+      <section class="settings-group" aria-labelledby="group-system">
+        <h3 class="settings-group__label" id="group-system">Sistema</h3>
+
+        <!-- Segundo Plano -->
+        <label class="settings-row" id="setting-background" for="toggle-background">
+          <span class="settings-row__icon" aria-hidden="true">
+            <l-icon name="desktop-outline"></l-icon>
+          </span>
+          <span class="settings-row__text">
+            <span class="settings-row__label">Mantener en segundo plano</span>
+            <span class="settings-row__desc">Al cerrar, ocultar en la bandeja.</span>
+          </span>
+          <span class="settings-toggle">
+            <input type="checkbox" id="toggle-background" />
+            <span class="settings-toggle__track"></span>
+          </span>
+        </label>
+
+        <!-- Carpetas Ocultas -->
+        <button type="button" class="settings-row" id="hidden-folders-btn">
+          <span class="settings-row__icon" aria-hidden="true">
+            <l-icon name="eye-off-outline"></l-icon>
+          </span>
+          <span class="settings-row__text">
+            <span class="settings-row__label">Carpetas ocultas</span>
+            <span class="settings-row__desc">Mostrar o quitar carpetas de la lista</span>
+          </span>
+        </button>
+      </section>
+
+      <hr class="settings-divider" aria-hidden="true" />
+
+      <!-- Biblioteca -->
+      <section class="settings-group" aria-labelledby="group-library">
+        <h3 class="settings-group__label" id="group-library">Biblioteca</h3>
+
+        <div class="settings-row">
+          <span class="settings-row__icon" aria-hidden="true">
+            <l-icon name="musical-notes"></l-icon>
+          </span>
+          <div class="settings-row__text" id="btn_settings_library">
+            <div class="settings-row__label">Formatos admitidos</div>
+            <p class="settings-row__desc">MP3, FLAC, OGG y WAV</p>
+          </div>
+        </div>
+
+        <!-- Respaldos -->
+        <div
+          class="settings-row backup-row"
+          id="backup-row"
+          role="button"
+          tabindex="0"
+          aria-expanded="false"
+          aria-controls="backup-dropdown"
+        >
+          <span class="settings-row__icon" aria-hidden="true">
+            <l-icon name="save"></l-icon>
+          </span>
+          <div class="settings-row__text">
+            <div class="settings-row__label">Respaldo</div>
+            <p class="settings-row__desc">Exportar o importar datos</p>
+          </div>
+          <span class="settings-row__arrow backup-arrow" id="backup-arrow" aria-hidden="true">
+            <l-icon name="chevron-down"></l-icon>
+          </span>
+
+          <!-- Dropdown custom -->
+          <div class="backup-dropdown" id="backup-dropdown" role="menu" aria-hidden="true">
+            <button type="button" class="backup-option" role="menuitem" data-action="export">
+              <l-icon name="save" aria-hidden="true"></l-icon>
+              Exportar
+            </button>
+            <button type="button" class="backup-option" role="menuitem" data-action="import">
+              <l-icon name="folder-open" aria-hidden="true"></l-icon>
+              Importar
+            </button>
+          </div>
+        </div>
+        <input type="file" id="import-file-input" accept=".json" hidden />
+      </section>
+
+      <hr class="settings-divider" aria-hidden="true" />
+
+      <!-- Información -->
+      <section class="settings-group" aria-labelledby="group-info">
+        <h3 class="settings-group__label" id="group-info">Más información</h3>
+
+        <!-- Mi Portal -->
+        <button type="button" class="settings-row" id="portal-btn">
+          <span class="settings-row__icon" aria-hidden="true">
+            <l-icon name="globe-outline"></l-icon>
+          </span>
+          <span class="settings-row__text">
+            <span class="settings-row__label">Mi Portal</span>
+            <span class="settings-row__desc">Conoce más sobre mis proyectos</span>
+          </span>
+        </button>
+
+        <!-- Apóyame -->
+        <button class="settings-row" id="buymeacoffee">
+          <span class="settings-row__icon" aria-hidden="true">
+            <l-icon name="heart-outline"></l-icon>
+          </span>
+          <span class="settings-row__text">
+            <span class="settings-row__label">Apóyame</span>
+            <span class="settings-row__desc">Invítame un café si te gusta la app</span>
+          </span>
+        </button>
+
+        <!-- Acerca de -->
+        <button class="settings-row" id="btn_settings_aboutMe">
+          <span class="settings-row__icon" aria-hidden="true">
+            <l-icon name="info-outline"></l-icon>
+          </span>
+          <span class="settings-row__text">
+            <span class="settings-row__label">Acerca de</span>
+            <span class="settings-row__desc">Versiones y licencias</span>
+          </span>
+        </button>
+      </section>
+
+      <hr class="settings-divider" aria-hidden="true" />
+
+      <!-- Zona Peligrosa -->
+      <section class="settings-group" aria-labelledby="group-danger">
+        <h3 class="settings-group__label" id="group-danger">Zona destructiva</h3>
+
+        <!-- Borrar -->
+        <button type="button" class="settings-row" id="clear-db-btn">
+          <span class="settings-row__icon" aria-hidden="true">
+            <l-icon name="trash-outline"></l-icon>
+          </span>
+          <span class="settings-row__text">
+            <span class="settings-row__label">Borrar carpetas</span>
+            <span class="settings-row__desc">Se eliminarán todas tus canciones</span>
+          </span>
+        </button>
+
+        <!-- Papelera -->
+        <button type="button" class="settings-row" id="papelera-btn">
+          <span class="settings-row__icon" aria-hidden="true">
+            <l-icon name="trash-bin"></l-icon>
+          </span>
+          <span class="settings-row__text" >
+            <span class="settings-row__label">Papelera</span>
+            <span class="settings-row__desc">Después de 30 días se limpiará</span>
+          </span>
+        </button>
+      </section>
+    </div>
+
+    <footer class="settings-panel__footer" id="footer-settings">
+      <small class="settings-panel-version" id="version_app"></small>
+    </footer>
+  </aside>
+</section>

@@ -1,0 +1,21 @@
+/* styles/base/variables.css */
+:root {
+  --color-secondary: #150e36;
+  --color-on-secondary: #dcd2ff;
+  --accent: #a78bfa;
+  --accent-2: #e879f9;
+  --accent-glow: rgba(167, 139, 250, 0.35);
+  --accent-gradient: linear-gradient(135deg, #a78bfa, #e879f9);
+  --accent-gradient-soft: linear-gradient(
+    135deg,
+    rgba(167, 139, 250, 0.12),
+    rgba(232, 121, 249, 0.12)
+  );
+  --font-display: "PlayfairDisplay", sans-serif;
+  --font-main: "Outfit", sans-serif;
+  --border-radius: 20px;
+  --border-radius-sm: 12px;
+  --border-radius-lg: 28px;
+  --sidebar-width: 250px;
+
+}

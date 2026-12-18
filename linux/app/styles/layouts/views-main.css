@@ -1,0 +1,181 @@
+/* --- PANTALLA PRINCIPAL --- */
+#view-main {
+  overflow-y: auto;
+  mask-image: linear-gradient(to bottom, black 0%, black 90%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 0%, black 90%, transparent 100%);
+  padding-bottom: 120px;
+}
+
+.main-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 20px 18px;
+  background: var(--linear-gradient);
+  position: relative;
+}
+
+.brand-text {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-text h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.brand-container {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Import card */
+.main-import-card {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: left;
+  width: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+  font: inherit;
+  gap: 16px;
+  background: var(--accent-gradient-soft);
+  padding: 18px 20px;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  border: 1px solid rgba(125, 110, 170, 0.2);
+  transition: background 0.25s, border-color 0.25s, transform 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+
+.main-import-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--accent-gradient);
+  opacity: 0;
+  transition: opacity 0.25s;
+  pointer-events: none;
+}
+
+.main-import-card:active {
+  transform: scale(0.98);
+  border-color: var(--accent);
+}
+
+.main-import-card:active::before {
+  opacity: 0.06;
+}
+
+button.main-import-card {
+  width: 100%;
+  font-family: inherit;
+  color: inherit;
+  text-align: left;
+}
+
+.refresh-library-btn {
+  margin-left: auto;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--glass-border);
+  background: var(--glass);
+  color: var(--text-dim);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  font-size: 1.05rem;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+
+.refresh-library-btn:hover {
+  background: var(--glass-strong);
+  color: var(--text);
+}
+
+.refresh-library-btn:active {
+  transform: scale(0.94);
+}
+
+.import-icon {
+  width: 48px;
+  height: 48px;
+  background: rgba(167, 139, 250, 0.15);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  border: 1px solid rgba(167, 139, 250, 0.2);
+}
+
+.import-icon l-icon {
+  font-size: 1.6rem;
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.import-info strong {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text);
+  margin-bottom: 2px;
+}
+
+.import-info p {
+  font-size: 0.78rem;
+  color: var(--text-dim);
+  font-weight: 300;
+}
+
+/* Divisor */
+.section-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 22px 0 12px;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-weight: 600;
+}
+
+.section-divider .line {
+  flex: 1;
+  height: 1px;
+  background: var(--glass-border);
+}
+
+/* Vista playlist */
+#view-playlist .content {
+  overflow-y: auto;
+  mask-image: linear-gradient(to bottom, black 0%, black 90%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 0%, black 90%, transparent 100%);
+  padding-bottom: 120px;
+}
+
+/* Contenido general */
+.content {
+  padding: 0 15px;
+}
+

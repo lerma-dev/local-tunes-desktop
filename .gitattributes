@@ -1,2 +1,12 @@
-# Excluir los archivos RTF del c·lculo de lenguajes de GitHub Linguist
+# Interfaz web empaquetada: oculta JavaScript, CSS, HTML, JSON y SVG
+windows/web_assets/** linguist-vendored
+linux/app/** linguist-vendored
+
+# Archivos que no son c√≥digo principal
 *.rtf linguist-vendored
+*.iss linguist-vendored
+*.sh linguist-vendored
+*.sln linguist-vendored
+*.csproj linguist-vendored
+*.resx linguist-vendored
+windows/metadata/** linguist-vendored

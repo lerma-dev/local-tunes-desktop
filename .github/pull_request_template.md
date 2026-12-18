@@ -14,7 +14,7 @@
 
 ## Cómo probarlo
 
-<!-- Pasos para verificar el cambio. En modo Debug la interfaz se carga desde la carpeta web_assets (recompila tras cambiarla) y no necesitas ningún servidor. Si usaste Live Server, indícalo. -->
+<!-- Pasos para verificar el cambio. En Windows, en modo Debug la interfaz se carga desde la carpeta web_assets (recompila tras cambiarla) y no necesitas ningún servidor; si usaste Live Server, indícalo. En Linux, ejecuta `cd linux && source .venv/bin/activate && python main.py`. -->
 
 1.
 2.
@@ -25,9 +25,9 @@
 
 ## Lista de verificación
 
-- [ ] Probé los cambios en local (Debug y, si aplica, Release).
+- [ ] Probé los cambios en local (Debug y, si aplica, Release; o `python main.py` en Linux).
 - [ ] El proyecto compila sin errores ni advertencias nuevas.
-- [ ] No incluyo archivos generados (`bin/`, `obj/`, `build/`) ni configuraciones personales del IDE.
+- [ ] No incluyo archivos generados (`bin/`, `obj/`, `build/`, `dist/`, `.venv/`, `linux/data/`, `*.spec`, `*.AppImage`) ni configuraciones personales del IDE.
 - [ ] No creé tags ni releases (solo el mantenedor los publica).
 
 ## Términos de contribución

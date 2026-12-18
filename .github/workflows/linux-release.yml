@@ -1,0 +1,92 @@
+name: Build and Release Linux
+
+on:
+  push:
+    tags:
+      - "linux-v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Read app version
+        run: |
+          APP_VERSION="$(python3 -c 'import json; print(json.load(open("linux/app/version.json"))["version"])')"
+          echo "APP_VERSION=$APP_VERSION" >> "$GITHUB_ENV"
+
+      - name: Validate tag matches app version
+        run: |
+          TAG_VERSION="${GITHUB_REF_NAME#linux-v}"
+          if [ "$TAG_VERSION" != "$APP_VERSION" ]; then
+            echo "El tag ($TAG_VERSION) no coincide con linux/app/version.json ($APP_VERSION)." >&2
+            exit 1
+          fi
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            python3 python3-venv python3-pip \
+            python3-gi python3-gi-cairo \
+            gir1.2-gtk-3.0 \
+            gir1.2-webkit2-4.1 libwebkit2gtk-4.1-0 \
+            gir1.2-ayatanaappindicator3-0.1 \
+            libglib2.0-bin xdg-utils \
+            gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-libav
+
+      - name: Create virtualenv and install dependencies
+        working-directory: linux
+        run: |
+          python3 -m venv --system-site-packages .venv
+          . .venv/bin/activate
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Build tar.gz with build.sh
+        working-directory: linux
+        run: |
+          chmod +x build.sh
+          ./build.sh
+          ls -lh dist
+
+      - name: Build AppImage from dist/local-tunes
+        working-directory: linux
+        run: |
+          rm -rf AppDir/usr/bin/local-tunes
+          mkdir -p AppDir/usr/bin
+          cp -a dist/local-tunes AppDir/usr/bin/local-tunes
+          chmod +x AppDir/AppRun
+
+          curl -fsSL -o /tmp/appimagetool \
+            https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage
+          chmod +x /tmp/appimagetool
+
+          ARCH=x86_64 /tmp/appimagetool --appimage-extract-and-run \
+            AppDir dist/LocalTunes-x86_64.AppImage
+          ls -lh dist
+
+      - name: Upload release assets
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            linux/dist/LocalTunes-x86_64.tar.gz
+            linux/dist/LocalTunes-x86_64.AppImage
+          name: Local Tunes Linux v${{ env.APP_VERSION }}
+          body: |
+            Local Tunes para Linux (x86_64).
+
+            - `LocalTunes-x86_64.tar.gz`: paquete principal para instalar con el script oficial.
+            - `LocalTunes-x86_64.AppImage`: alternativa portable.
+
+            Dependencias del sistema: GTK 3, WebKitGTK 4.1/4.0, PyGObject, AppIndicator/Ayatana y plugins de GStreamer.
+            Si tu distribución no tiene `libfuse2`, ejecuta el AppImage con `--appimage-extract-and-run`.
+          make_latest: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

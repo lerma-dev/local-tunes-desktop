@@ -1,0 +1,36 @@
+.waterMark {
+  position: fixed;
+  top: 40px;
+  right: 12px;
+  background: rgba(167, 139, 250, 0.12);
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  padding: 4px 8px;
+  border-radius: 6px;
+  pointer-events: none;
+  user-select: none;
+  z-index: 1000;
+}
+
+html.native-app .waterMark{
+  max-height: calc(100vh - 32px - 40px);
+  overflow: hidden;
+}
+
+body:has(.settings-panel.is-open) .waterMark {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/*desktop*/
+@media (min-width: 1024px) {
+  .waterMark {
+    top: 37px;
+    left: 150px;
+    bottom: unset;
+    right: unset;
+  }
+}

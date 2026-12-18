@@ -1,0 +1,13 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Local Tunes
+GenericName=Music Player
+Comment=Personal, fast and private local music player.
+Exec=LocalTunes
+Icon=l-tunes
+Terminal=false
+Categories=AudioVideo;Audio;Player;
+Keywords=music;player;
+StartupWMClass=l-tunes
+MimeType=x-scheme-handler/l-tunes;

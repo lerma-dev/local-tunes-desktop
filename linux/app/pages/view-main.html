@@ -1,0 +1,40 @@
+<!-- 1. PANTALLA PRINCIPAL -->
+<section id="view-main" style="display: block">
+  <header class="detail-header">
+    <div class="header-content">
+      <div class="brand-text">
+        <h1>Biblioteca</h1>
+      </div>
+      <button
+        type="button"
+        class="refresh-library-btn"
+        id="refresh-library-btn"
+        title="Refrescar biblioteca"
+        aria-label="Refrescar biblioteca"
+      >
+        <l-icon name="refresh"></l-icon>
+      </button>
+    </div>
+  </header>
+  
+  <main class="content">
+    <div class="import-section">
+      <button type="button" class="main-import-card" id="import-folder-btn">
+        <dev class="import-icon">
+          <l-icon name="folder-open"></l-icon>
+        </dev>
+        <div class="import-info">
+          <strong>Agregar Música</strong>
+          <p>Seleccionar carpetas locales</p>
+        </div>
+      </button>
+    </div>
+
+    <div class="section-divider">
+      <span>Carpetas importadas</span>
+      <div class="line"></div>
+    </div>
+
+    <div id="detected-folders" class="folder-grid"></div>
+  </main>
+</section>
