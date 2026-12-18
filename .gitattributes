@@ -10,3 +10,8 @@ linux/app/** linguist-vendored
 *.csproj linguist-vendored
 *.resx linguist-vendored
 windows/metadata/** linguist-vendored
+
+# Flujos de CI, plantilla AppImage y SQL no forman parte del conteo
+.github/** linguist-vendored
+linux/AppDir/** linguist-vendored
+*.sql linguist-vendored
