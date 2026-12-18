@@ -15,9 +15,9 @@ Este repositorio es el contenedor nativo multiplataforma de Local Tunes. La inte
 
 ### Linux
 
-Los releases de Linux usan tags `linux-vX.Y.Z` (por ejemplo, `linux-v1.0.0`) y **no se marcan como "latest"**; descarga los assets desde su release correspondiente:
+Los releases de Linux usan tags `linux-vX.Y.Z` (por ejemplo, `linux-v1.0.2`) y **no se marcan como "latest"**; descarga los assets desde su release correspondiente:
 
-- Release actual: https://github.com/lerma-dev/local-tunes-desktop/releases/tag/linux-v1.0.0
+- Release actual: https://github.com/lerma-dev/local-tunes-desktop/releases/tag/linux-v1.0.2
 
 #### Instalación recomendada (x86_64)
 

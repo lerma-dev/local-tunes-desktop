@@ -110,14 +110,18 @@ if [ "$KEEP_GTK_ASSETS" != "1" ]; then
   rm -rf "$BUNDLE_DIR/_internal/share/icons" "$BUNDLE_DIR/_internal/share/themes"
 fi
 
+# PyInstaller copia el stack GTK/WebKit/GLib/X11/red del runner. Al anteponer
+# _internal a LD_LIBRARY_PATH, esas versiones tapan las del sistema y rompen
+# los typelibs de WebKitGTK en distros más nuevas (GLib 2.72 vs 2.80).
+# Tampoco conviene empaquetar libstdc++/libgcc/OpenSSL/sqlite: Mesa y LLVM del
+# sistema necesitan sus propias versiones (GLIBCXX/GLIBC más nuevas) y un
+# libstdc++ viejo rompe EGL y deja la ventana en blanco.
+# Conservamos solo lo propio de Python/Pillow; el resto lo aporta el sistema.
 echo "[build] Eliminando librerías del sistema del bundle..."
 for lib in "$BUNDLE_DIR"/_internal/lib*.so*; do
   [ -e "$lib" ] || continue
   case "$(basename "$lib")" in
-    libpython3.*|libgcc_s.so.*|libstdc++.so.*|libssl.so.*|libcrypto.so.*|\
-    libsqlite3.so.*|libffi.so.*|libz.so.*|libbz2.so.*|liblzma.so.*|\
-    libexpat.so.*|libreadline.so.*|libtinfo.so.*|libmpdec.so.*|\
-    libyaml-0.so.*|libuuid.so.*|\
+    libpython3.*|libmpdec.so.*|libyaml-0.so.*|\
     libjpeg-*|liblcms2-*|libopenjp2-*|libsharpyuv-*|libtiff-*|\
     libwebp-*|libwebpdemux-*|libwebpmux-*|libXau-????????.so*|\
     libxcb-????????.so*)
