@@ -110,6 +110,28 @@ if [ "$KEEP_GTK_ASSETS" != "1" ]; then
   rm -rf "$BUNDLE_DIR/_internal/share/icons" "$BUNDLE_DIR/_internal/share/themes"
 fi
 
+echo "[build] Eliminando librerías del sistema del bundle..."
+for lib in "$BUNDLE_DIR"/_internal/lib*.so*; do
+  [ -e "$lib" ] || continue
+  case "$(basename "$lib")" in
+    libpython3.*|libgcc_s.so.*|libstdc++.so.*|libssl.so.*|libcrypto.so.*|\
+    libsqlite3.so.*|libffi.so.*|libz.so.*|libbz2.so.*|liblzma.so.*|\
+    libexpat.so.*|libreadline.so.*|libtinfo.so.*|libmpdec.so.*|\
+    libyaml-0.so.*|libuuid.so.*|\
+    libjpeg-*|liblcms2-*|libopenjp2-*|libsharpyuv-*|libtiff-*|\
+    libwebp-*|libwebpdemux-*|libwebpmux-*|libXau-????????.so*|\
+    libxcb-????????.so*)
+      ;;
+    *)
+      rm -f "$lib"
+      ;;
+  esac
+done
+
+# Módulos GIO y loaders de gdk-pixbuf del runner: usar los del sistema.
+rm -rf "$BUNDLE_DIR/_internal/gio_modules" \
+       "$BUNDLE_DIR/_internal/lib/gdk-pixbuf"
+
 echo "[build] Creando tar.gz..."
 TARBALL="$DIST_DIR/LocalTunes-${ARCH}.tar.gz"
 tar -czf "$TARBALL" -C "$DIST_DIR" "$APP_NAME"
